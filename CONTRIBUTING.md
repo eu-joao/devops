@@ -47,11 +47,11 @@ O workflow `.github/workflows/ci-devops.yml` valida este repositório. Nos proje
 
 ## Triagem de issues
 
-A priorização de novas issues segue a matriz de Eisenhower. Avalie cada issue por dois critérios: importância (impacto) e urgência (prazo ou risco). Aplique exatamente um label de prioridade:
+Use a matriz de Eisenhower para avaliar a importância e a urgência de cada issue. Atribua um único label de prioridade:
 
-- `urgent-important`: importante e urgente; resolver primeiro.
-- `important-not-urgent`: importante, mas não urgente; planejar.
-- `urgent-not-important`: urgente, mas menos importante; delegar ou tratar de forma simplificada.
-- `not-urgent-not-important`: nem urgente nem importante; avaliar se vale manter no backlog.
+- `P1` — Q1: importante e urgente; fazer agora.
+- `P2` — Q2: importante, mas não urgente; planejar.
+- `P3` — Q3: urgente, mas não importante; delegar.
+- `P4` — Q4: nem importante nem urgente; reconsiderar ou eliminar.
 
-O label de prioridade deve ser combinado com os labels de tipo pertinentes, como `bug`, `feature` ou `documentation`. Ao criar uma issue, faça essa classificação durante a triagem.
+Combine o label de prioridade com os labels de tipo pertinentes, como `bug`, `feature` ou `documentation`.
