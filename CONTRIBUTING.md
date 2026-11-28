@@ -44,3 +44,14 @@ Os testes não devem chamar provedores de IA reais nem consumir cotas. Prefira c
 ## CI
 
 O workflow `.github/workflows/ci-devops.yml` valida este repositório. Nos projetos consumidores, use os workflows reutilizáveis específicos de cada stack.
+
+## Triagem de issues
+
+A priorização de novas issues segue a matriz de Eisenhower. Avalie cada issue por dois critérios: importância (impacto) e urgência (prazo ou risco). Aplique exatamente um label de prioridade:
+
+- `urgent-important`: importante e urgente; resolver primeiro.
+- `important-not-urgent`: importante, mas não urgente; planejar.
+- `urgent-not-important`: urgente, mas menos importante; delegar ou tratar de forma simplificada.
+- `not-urgent-not-important`: nem urgente nem importante; avaliar se vale manter no backlog.
+
+O label de prioridade deve ser combinado com os labels de tipo pertinentes, como `bug`, `feature` ou `documentation`. Ao criar uma issue, faça essa classificação durante a triagem.
