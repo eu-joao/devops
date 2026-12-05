@@ -19,4 +19,4 @@ Siga [CONTRIBUTING.md](CONTRIBUTING.md) para branches, commits, pull requests e 
 - Palavras comuns; sem siglas inventadas.
 - Diga o porquê e não repita o que o diff mostra.
 - Não afirme o que não verificou.
-- Para docs, issues, PRs e commits, use a skill escrita-clara.
+- Para docs, issues, PRs e commits, use a skill linguagem-simples.
