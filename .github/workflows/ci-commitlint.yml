@@ -14,7 +14,7 @@ on:
 
 jobs:
   runtime:
-    name: Resolver versões de runtime
+    name: Runtime
     uses: ./.github/workflows/runtime-versions.yml # zizmor: ignore[self-repository]
     permissions: {}
     with:
@@ -22,7 +22,7 @@ jobs:
 
   commitlint:
     needs: runtime
-    name: Validar mensagens de commit
+    name: Commitlint
     runs-on: ubuntu-latest
     permissions:
       contents: read
