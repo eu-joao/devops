@@ -54,8 +54,8 @@ jobs:
 
       - name: Verificar commits do push ou PR
         env:
-          BEFORE_SHA: ${{ github.event.before || github.event.pull_request.base.sha }}
-          AFTER_SHA: ${{ github.event.after || github.event.pull_request.head.sha || github.sha }}
+          BEFORE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          AFTER_SHA: ${{ github.event.pull_request.head.sha || github.event.after || github.sha }}
         run: |
           if [[ "$BEFORE_SHA" =~ ^0{40}$ ]]; then
             COMMITS=$(git rev-list --reverse "$AFTER_SHA")
