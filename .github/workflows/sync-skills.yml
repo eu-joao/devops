@@ -1,0 +1,48 @@
+name: Sincronizar skills compartilhadas
+
+on:
+  schedule:
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Comparar e publicar skills
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verificar configuração do GitHub App
+        id: app-config
+        env:
+          GH_APP_ID: ${{ secrets.GH_APP_ID }}
+        run: |
+          if [ -n "$GH_APP_ID" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::GitHub App não configurado; diferenças serão relatadas, mas nenhum PR será aberto."
+          fi
+
+      - name: Criar token do GitHub App
+        id: app-token
+        if: steps.app-config.outputs.enabled == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: 'connect-four-react,connect-four-vue'
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Sincronizar skills
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: bash scripts/sync-skills.sh
