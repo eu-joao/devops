@@ -14,6 +14,7 @@
 Siga [CONTRIBUTING.md](CONTRIBUTING.md) para branches, commits, pull requests e verificações.
 
 ## Escrita
+
 - A primeira frase responde ou diz o problema.
 - Frases completas e curtas; cada uma traz algo novo.
 - Palavras comuns; sem siglas inventadas.
