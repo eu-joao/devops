@@ -12,3 +12,12 @@
 ## Contribuição
 
 Siga [CONTRIBUTING.md](CONTRIBUTING.md) para branches, commits, pull requests e verificações.
+
+## Escrita
+
+- A primeira frase responde ou diz o problema.
+- Frases completas e curtas; cada uma traz algo novo.
+- Palavras comuns; sem siglas inventadas.
+- Diga o porquê e não repita o que o diff mostra.
+- Não afirme o que não verificou.
+- Para docs, issues, PRs e commits, use a skill linguagem-simples.
