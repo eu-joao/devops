@@ -1,0 +1,14 @@
+name: CI - Commitlint
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    name: Validar mensagens de commit
+    uses: ./.github/workflows/ci-commitlint.yml # zizmor: ignore[self-repository]
+    permissions:
+      contents: read
