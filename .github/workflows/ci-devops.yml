@@ -41,8 +41,8 @@ jobs:
 
   commitlint:
     name: Validar mensagens de commit
-    uses: ./.github/workflows/ci-commitlint.yml
+    uses: $/.github/workflows/ci-commitlint.yml
 
   markdownlint:
     name: Validar arquivos Markdown
-    uses: ./.github/workflows/ci-markdownlint.yml
+    uses: $/.github/workflows/ci-markdownlint.yml
