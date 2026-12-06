@@ -1,0 +1,3 @@
+[submodule ".agents/skills-central"]
+	path = .agents/skills-central
+	url = git@github.com:eu-joao/skills.git
