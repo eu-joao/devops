@@ -1,6 +1,8 @@
 name: CI - devops
 
 on:
+  push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -37,6 +39,10 @@ jobs:
         run: |
           pipx install zizmor
           zizmor .github/workflows
+
+  commitlint:
+    name: Validar mensagens de commit
+    uses: ./.github/workflows/ci-commitlint.yml # zizmor: ignore[self-repository]
 
   markdownlint:
     name: Validar arquivos Markdown
