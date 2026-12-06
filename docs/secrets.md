@@ -16,10 +16,12 @@ Use a chave específica do Vibe Code, não presuma que uma chave da API tradicio
 ## GitHub App
 
 Secrets necessários:
+
 - `GH_APP_ID`: ID numérico do aplicativo.
 - `GH_APP_PRIVATE_KEY`: chave privada PEM do aplicativo.
 
 Permissões mínimas:
+
 - Contents: read/write (workflow de atualização de dependências).
 - Pull requests: read/write (criar PR e comentar em PR).
 - Issues: read/write (comentar em issues).
