@@ -1,0 +1,18 @@
+[submodule ".agents/skills/commit-push-pr"]
+	path = .agents/skills/commit-push-pr
+	url = git@github.com:eu-joao/skill-commit-push-pr.git
+[submodule ".agents/skills/criar-issue"]
+	path = .agents/skills/criar-issue
+	url = git@github.com:eu-joao/skill-criar-issue.git
+[submodule ".agents/skills/estilo-de-contribuicao"]
+	path = .agents/skills/estilo-de-contribuicao
+	url = git@github.com:eu-joao/skill-estilo-de-contribuicao.git
+[submodule ".agents/skills/revisar-pr"]
+	path = .agents/skills/revisar-pr
+	url = git@github.com:eu-joao/skill-revisar-pr.git
+[submodule ".agents/skills/validar-e-acompanhar-ci"]
+	path = .agents/skills/validar-e-acompanhar-ci
+	url = git@github.com:eu-joao/skill-validar-e-acompanhar-ci.git
+[submodule ".agents/skills/linguagem-simples"]
+	path = .agents/skills/linguagem-simples
+	url = git@github.com:eu-joao/skill-linguagem-simples.git
