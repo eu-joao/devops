@@ -10,7 +10,7 @@ on:
 
 jobs:
   markdownlint:
-    name: Validar Markdown
+    name: Markdownlint
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
