@@ -33,6 +33,7 @@ Este repositório e os projetos consumidores adotam Trunk-Based Development: `ma
     agent-review-pr.yml
     agent-triage-issue.yml
     agent-update-deps.yml
+    sync-skills.yml
 agents/
   runtime/
   providers/
@@ -94,3 +95,7 @@ Os workflows de agentes também são reutilizáveis. O repositório consumidor d
 Sem a chave do provedor, a execução do agente é ignorada com aviso; a CI determinística continua funcionando. Uma chave presente mas inválida causa falha explícita.
 
 Consulte [arquitetura](docs/architecture.md), [secrets](docs/secrets.md) e [permissões](docs/permissions.md).
+
+## Manter as skills atualizadas nos consumidores
+
+As skills de `.agents/skills/` são copiadas para os projetos consumidores por uma automação semanal e determinística. Ela compara as versões, abre PR apenas nos consumidores desatualizados e atualiza o PR existente em vez de duplicar. Consulte [sincronização de skills](docs/skills-sync.md).
