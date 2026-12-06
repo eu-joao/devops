@@ -23,7 +23,6 @@ jobs:
   commitlint:
     needs: runtime
     name: Validar mensagens de commit
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -53,12 +52,23 @@ jobs:
           };
           EOF
 
-      - name: Verificar commits do PR
+      - name: Verificar commits do push ou PR
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before || github.event.pull_request.base.sha }}
+          AFTER_SHA: ${{ github.event.after || github.event.pull_request.head.sha || github.sha }}
         run: |
-          ./node_modules/.bin/commitlint \
-            --from "$BASE_SHA" \
-            --to "$HEAD_SHA" \
-            --verbose
+          if [[ "$BEFORE_SHA" =~ ^0{40}$ ]]; then
+            COMMITS=$(git rev-list --reverse "$AFTER_SHA")
+          else
+            COMMITS=$(git rev-list --reverse "$BEFORE_SHA..$AFTER_SHA")
+          fi
+
+          if [[ -z "$COMMITS" ]]; then
+            echo "::error::Nenhum commit encontrado para validar."
+            exit 1
+          fi
+
+          while IFS= read -r commit; do
+            echo "Validando $commit"
+            git show -s --format=%B "$commit" | ./node_modules/.bin/commitlint --verbose
+          done <<< "$COMMITS"

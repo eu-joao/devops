@@ -38,3 +38,11 @@ jobs:
         run: |
           pipx install zizmor
           zizmor .github/workflows
+
+  commitlint:
+    name: Validar mensagens de commit
+    uses: ./.github/workflows/ci-commitlint.yml # zizmor: ignore[self-repository]
+
+  markdownlint:
+    name: Validar arquivos Markdown
+    uses: ./.github/workflows/ci-markdownlint.yml # zizmor: ignore[self-repository]
