@@ -1,6 +1,6 @@
 # devops
 
-Workflows reutilizáveis de CI, instruções para agentes e skills compartilhadas para projetos acadêmicos e pessoais.
+Workflows reutilizáveis de CI e instruções para agentes para projetos acadêmicos e pessoais.
 
 ## Princípios
 
@@ -37,8 +37,6 @@ agents/
   runtime/
   providers/
   auth/
-.agents/
-  skills/
 docs/
 prompts/
 scripts/
