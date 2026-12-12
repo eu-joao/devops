@@ -40,6 +40,8 @@ jobs:
       package_manager: npm
 ```
 
+O workflow executa lint, typecheck, testes e build quando os scripts correspondentes existem no `package.json`. Os inputs `run_lint`, `run_typecheck`, `run_tests` e `run_build` controlam essas etapas.
+
 ### Mobile com Expo / React Native
 
 Use `ci-mobile-expo.yml`. Ele instala dependências e pode executar Prettier, lint, TypeScript, Expo Doctor e exportação de bundles para iOS, Android e Web.
