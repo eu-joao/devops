@@ -19,6 +19,10 @@ on:
         description: Define se a etapa de lint será executada quando houver um script lint no package.json.
         type: boolean
         default: true
+      run_typecheck:
+        description: Define se a etapa de typecheck será executada quando houver um script typecheck no package.json.
+        type: boolean
+        default: true
       run_tests:
         description: Define se a etapa de testes será executada quando houver um script test no package.json.
         type: boolean
@@ -88,6 +92,21 @@ jobs:
             npm) npm run lint ;;
             pnpm) pnpm run lint ;;
             yarn) corepack yarn run lint ;;
+          esac
+
+      - name: Typecheck
+        if: inputs.run_typecheck
+        env:
+          PACKAGE_MANAGER: ${{ inputs.package_manager }}
+        run: |
+          if ! node -e "const s=require('./package.json').scripts||{}; process.exit(s.typecheck ? 0 : 1)"; then
+            echo "Script typecheck ausente; etapa ignorada."
+            exit 0
+          fi
+          case "$PACKAGE_MANAGER" in
+            npm) npm run typecheck ;;
+            pnpm) pnpm run typecheck ;;
+            yarn) corepack yarn run typecheck ;;
           esac
 
       - name: Testes
