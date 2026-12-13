@@ -1,0 +1,37 @@
+name: Release Please
+
+on:
+  workflow_call:
+    inputs:
+      config_file:
+        description: Caminho do release-please-config.json no repositório consumidor
+        type: string
+        default: release-please-config.json
+      manifest_file:
+        description: Caminho do .release-please-manifest.json no repositório consumidor
+        type: string
+        default: .release-please-manifest.json
+      target_branch:
+        description: Branch de destino do PR de release. Vazio usa a branch padrão do repositório.
+        type: string
+        default: ""
+    secrets:
+      token:
+        description: Token com permissão de escrita. Vazio usa o GITHUB_TOKEN da execução.
+        required: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
+        with:
+          token: ${{ secrets.token || github.token }}
+          config-file: ${{ inputs.config_file }}
+          manifest-file: ${{ inputs.manifest_file }}
+          target-branch: ${{ inputs.target_branch }}
