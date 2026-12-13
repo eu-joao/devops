@@ -69,7 +69,7 @@ jobs:
       package_manager: npm
 ```
 
-Para Expo/React Native, Next.js ou Spring Boot, use respectivamente `ci-mobile-expo.yml`, `ci-nextjs.yml` ou `ci-spring.yml`. Workflows para título de PR, Commitlint e Markdownlint são opcionais e independentes. O Markdownlint verifica `**/*.md` por padrão, desativa `MD013` (comprimento de linha) e permite títulos repetidos em seções diferentes (`MD024` com `siblings_only`); projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`.
+Para Expo/React Native, Next.js ou Spring Boot, use respectivamente `ci-mobile-expo.yml`, `ci-nextjs.yml` ou `ci-spring.yml`. Workflows para título de PR, Commitlint e Markdownlint são opcionais e independentes. O Markdownlint verifica `**/*.md` por padrão, desativa `MD013` (comprimento de linha) e permite títulos repetidos em seções diferentes (`MD024` com `siblings_only`); projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`. O `CHANGELOG.md` gerado pelo release-please fica fora da verificação, porque esse formato tem linhas em branco dobradas entre as seções.
 
 Os workflows usam a raiz do repositório como diretório de trabalho padrão. Em monorepos, informe `working_directory` no bloco `with` do workflow consumidor para apontar ao diretório da aplicação.
 
