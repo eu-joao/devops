@@ -25,6 +25,8 @@ jobs:
           cat > "${RUNNER_TEMP}/.markdownlint-cli2.yaml" <<'EOF'
           config:
             MD013: false
+            MD024:
+              siblings_only: true
           ignores:
             - ".github/ISSUE_TEMPLATE.md"
             - ".github/ISSUE_TEMPLATE/**"

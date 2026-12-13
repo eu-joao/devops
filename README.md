@@ -1,6 +1,6 @@
 # devops
 
-Workflows reutilizáveis de CI e instruções para agentes para projetos acadêmicos e pessoais.
+Workflows reutilizáveis de CI, de releases e instruções para agentes para projetos acadêmicos e pessoais.
 
 ## Princípios
 
@@ -8,9 +8,9 @@ Workflows reutilizáveis de CI e instruções para agentes para projetos acadêm
 - Cada stack possui um workflow adequado. Projetos só chamam as verificações que realmente usam.
 - CI determinística funciona independentemente de agentes ou chaves de IA.
 - Provedor, autenticação e modo de execução são configurações separadas.
-- Agentes não recebem tokens do GitHub. Ações de publicação usam um GitHub App.
+- Agentes não recebem tokens do GitHub. Publicações feitas por agentes usam um GitHub App.
 - Testes automatizados não chamam modelos reais nem consomem cotas.
-- CD será considerado somente depois da estabilização do CI.
+- Deploy (CD) será considerado somente depois da estabilização do CI; releases automatizados usam o workflow de release-please.
 
 ## Estratégia de branches
 
@@ -30,6 +30,7 @@ Este repositório e os projetos consumidores adotam Trunk-Based Development: `ma
     ci-commitlint.yml
     ci-markdownlint.yml
     ci-devops.yml
+    release-please.yml
     agent-review-pr.yml
     agent-triage-issue.yml
     agent-update-deps.yml
@@ -68,7 +69,7 @@ jobs:
       package_manager: npm
 ```
 
-Para Expo/React Native, Next.js ou Spring Boot, use respectivamente `ci-mobile-expo.yml`, `ci-nextjs.yml` ou `ci-spring.yml`. Workflows para título de PR, Commitlint e Markdownlint são opcionais e independentes. O Markdownlint verifica `**/*.md` por padrão e desativa `MD013` (comprimento de linha); projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`.
+Para Expo/React Native, Next.js ou Spring Boot, use respectivamente `ci-mobile-expo.yml`, `ci-nextjs.yml` ou `ci-spring.yml`. Workflows para título de PR, Commitlint e Markdownlint são opcionais e independentes. O Markdownlint verifica `**/*.md` por padrão, desativa `MD013` (comprimento de linha) e permite títulos repetidos em seções diferentes (`MD024` com `siblings_only`); projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`.
 
 Os workflows usam a raiz do repositório como diretório de trabalho padrão. Em monorepos, informe `working_directory` no bloco `with` do workflow consumidor para apontar ao diretório da aplicação.
 

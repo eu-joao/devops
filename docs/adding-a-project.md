@@ -14,7 +14,7 @@ Use Trunk-Based Development nos projetos:
 - Crie branches curtas e descritivas, como `feat/game-board`, `fix/win-detection`, `docs/setup-guide` ou `ci/android-build`.
 - Não exija número de issue no nome da branch.
 - Abra PRs diretamente para `main` e faça merge depois da aprovação dos checks e da revisão.
-- Exclua branches após o merge. Use tags para releases.
+- Exclua branches após o merge. Projetos com release-please não criam tags à mão: a automação cria a tag e o GitHub Release (veja a seção Releases com release-please).
 
 O workflow chamador deve executar a CI em PRs destinados a `main` e em pushes para `main`. Não crie uma branch permanente `dev` apenas para integração.
 
@@ -128,7 +128,39 @@ jobs:
 
 O workflow de Commitlint instala a ferramenta diretamente no ambiente da CI e usa a configuração do projeto consumidor. Não exige `package.json`, lockfile ou dependências Node no repositório; basta manter um arquivo de configuração do Commitlint, como `commitlint.config.mjs`.
 
-O workflow de Markdownlint verifica `**/*.md` por padrão e desativa `MD013` (comprimento de linha). Projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`. Use o input `globs` para restringir ou ampliar os arquivos verificados.
+O workflow de Markdownlint verifica `**/*.md` por padrão, desativa `MD013` (comprimento de linha) e permite títulos repetidos em seções diferentes (`MD024` com `siblings_only`). Projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`. Use o input `globs` para restringir ou ampliar os arquivos verificados.
+
+### Releases com release-please
+
+Para gerar versão, changelog, tag e GitHub Release a partir dos Conventional Commits, crie o chamador em `.github/workflows/release-please.yml`:
+
+```yaml
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release-please:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: eu-joao/devops/.github/workflows/release-please.yml@main
+```
+
+O projeto mantém também:
+
+- `release-please-config.json`: define a estratégia de release, a versão inicial e as seções do changelog por tipo de commit.
+- `.release-please-manifest.json`: começa vazio (`{}`) na primeira adoção e passa a registrar a versão atual a cada release.
+- `version.txt` com o conteúdo `0.0.0`: obrigatório quando a estratégia é `simple`, porque ela atualiza esse arquivo em vez de criá-lo. Precisa existir antes da primeira release.
+
+O workflow roda em pushes para a `main`. Ele abre ou atualiza o PR de release; depois do merge desse PR, cria a tag e o GitHub Release. Não edite `version.txt`, `CHANGELOG.md` nem o manifesto à mão.
+
+Os inputs `config_file`, `manifest_file` e `target_branch` são opcionais; sem `target_branch`, o PR de release mira a branch padrão do repositório. Sem o secret opcional `token`, a automação usa o `GITHUB_TOKEN` da execução. Atenção: PRs criados com `GITHUB_TOKEN` não disparam outros workflows. Para que o PR de release também rode a CI, encaminhe no chamador um token de PAT ou de GitHub App como secret `token`.
 
 ## 2. Configuração de pacotes
 
