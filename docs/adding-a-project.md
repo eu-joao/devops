@@ -160,7 +160,7 @@ O projeto mantém também:
 
 O workflow roda em pushes para a `main`. Ele abre ou atualiza o PR de release; depois do merge desse PR, cria a tag e o GitHub Release. Não edite `version.txt`, `CHANGELOG.md` nem o manifesto à mão.
 
-Os inputs `config_file`, `manifest_file` e `target_branch` são opcionais; sem `target_branch`, o PR de release mira a branch padrão do repositório. Sem o secret opcional `token`, a automação usa o `GITHUB_TOKEN` da execução. Atenção: PRs criados com `GITHUB_TOKEN` não disparam outros workflows. Para que o PR de release também rode a CI, encaminhe no chamador um token de PAT ou de GitHub App como secret `token`.
+Os inputs `config_file`, `manifest_file` e `target_branch` são opcionais; sem `target_branch`, o PR de release mira a branch padrão do repositório. Sem o secret opcional `token`, a automação usa o `GITHUB_TOKEN` da execução. Nesse caso, o repositório precisa permitir que o GitHub Actions crie pull requests. Em Settings → Actions → General → Workflow permissions, ative a opção "Allow GitHub Actions to create and approve pull requests"; sem ela, a execução falha ao abrir o PR de release. Atenção: PRs criados com `GITHUB_TOKEN` não disparam outros workflows. Para que o PR de release também rode a CI, encaminhe no chamador um token de PAT ou de GitHub App como secret `token`.
 
 ## 2. Configuração de pacotes
 
