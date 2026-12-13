@@ -11,7 +11,7 @@
 
 ## Componentes
 
-- `.github/workflows/`: workflows reutilizáveis de CI e tarefas de agentes, além da CI deste repositório.
+- `.github/workflows/`: workflows reutilizáveis de CI, de release e tarefas de agentes, além da CI deste repositório.
 - `agents/auth/`: resolve a variável de ambiente adequada ao provedor.
 - `agents/providers/`: encapsula flags e comandos específicos de cada CLI.
 - `agents/runtime/`: valida entradas, monta prompt, aplica timeout e grava saída.

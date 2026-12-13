@@ -1,6 +1,6 @@
 # devops
 
-Workflows reutilizáveis de CI e instruções para agentes para projetos acadêmicos e pessoais.
+Workflows reutilizáveis de CI, de releases e instruções para agentes para projetos acadêmicos e pessoais.
 
 ## Princípios
 
