@@ -128,7 +128,7 @@ jobs:
 
 O workflow de Commitlint instala a ferramenta diretamente no ambiente da CI e usa a configuração do projeto consumidor. Não exige `package.json`, lockfile ou dependências Node no repositório; basta manter um arquivo de configuração do Commitlint, como `commitlint.config.mjs`.
 
-O workflow de Markdownlint verifica `**/*.md` por padrão, desativa `MD013` (comprimento de linha) e permite títulos repetidos em seções diferentes (`MD024` com `siblings_only`). Projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`. Use o input `globs` para restringir ou ampliar os arquivos verificados.
+O workflow de Markdownlint verifica `**/*.md` por padrão, desativa `MD013` (comprimento de linha) e permite títulos repetidos em seções diferentes (`MD024` com `siblings_only`). O `CHANGELOG.md` gerado pelo release-please fica fora da verificação, porque esse formato tem linhas em branco dobradas entre as seções. Projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`. Use o input `globs` para restringir ou ampliar os arquivos verificados.
 
 ### Releases com release-please
 

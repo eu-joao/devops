@@ -28,6 +28,7 @@ jobs:
             MD024:
               siblings_only: true
           ignores:
+            - "CHANGELOG.md"
             - ".github/ISSUE_TEMPLATE.md"
             - ".github/ISSUE_TEMPLATE/**"
             - ".github/PULL_REQUEST_TEMPLATE.md"
