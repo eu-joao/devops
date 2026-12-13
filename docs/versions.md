@@ -32,6 +32,7 @@ As Actions externas são fixadas por SHA completo, não por tags mutáveis. As r
 | `actions/create-github-app-token` | v3.4.0 |
 | `DavidAnson/markdownlint-cli2-action` | v19.0.0 |
 | `rhysd/actionlint` | imagem Docker fixada por digest |
+| `googleapis/release-please-action` | v4.4.1 |
 
 Ao atualizar uma Action:
 

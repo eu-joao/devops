@@ -7,7 +7,7 @@
 3. Provedor, autenticação e execução são camadas distintas.
 4. O processo do agente nunca recebe `GITHUB_TOKEN`, token de instalação do App ou credenciais de publicação.
 5. Automação determinística deve ser preferida quando resolve o problema sem IA.
-6. CD permanece fora do escopo até CI estável.
+6. Deploy (CD) permanece fora do escopo até CI estável; releases automatizados usam o workflow `release-please.yml`.
 
 ## Componentes
 
@@ -52,6 +52,12 @@ Mistral Vibe é o padrão recomendado. A disponibilidade e os limites dependem d
 - `ci-devops.yml` testa os próprios scripts e workflows.
 
 Projetos consumidores podem usar somente CI; não precisam configurar secrets de IA nem GitHub App.
+
+## Workflows de release
+
+- `release-please.yml` automatiza versão, changelog, tag e GitHub Release a partir dos Conventional Commits.
+
+Projetos que usam release-please mantêm no próprio repositório apenas o workflow chamador e os arquivos de configuração.
 
 ## Evolução
 

@@ -14,7 +14,7 @@ Use Trunk-Based Development nos projetos:
 - Crie branches curtas e descritivas, como `feat/game-board`, `fix/win-detection`, `docs/setup-guide` ou `ci/android-build`.
 - Não exija número de issue no nome da branch.
 - Abra PRs diretamente para `main` e faça merge depois da aprovação dos checks e da revisão.
-- Exclua branches após o merge. Use tags para releases.
+- Exclua branches após o merge. Use tags para releases ou o workflow de release-please.
 
 O workflow chamador deve executar a CI em PRs destinados a `main` e em pushes para `main`. Não crie uma branch permanente `dev` apenas para integração.
 
@@ -128,7 +128,7 @@ jobs:
 
 O workflow de Commitlint instala a ferramenta diretamente no ambiente da CI e usa a configuração do projeto consumidor. Não exige `package.json`, lockfile ou dependências Node no repositório; basta manter um arquivo de configuração do Commitlint, como `commitlint.config.mjs`.
 
-O workflow de Markdownlint verifica `**/*.md` por padrão e desativa `MD013` (comprimento de linha). Projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`. Use o input `globs` para restringir ou ampliar os arquivos verificados.
+O workflow de Markdownlint verifica `**/*.md` por padrão, desativa `MD013` (comprimento de linha) e permite títulos repetidos em seções diferentes (`MD024` com `siblings_only`). Projetos podem sobrescrever esse padrão ou configurar outras regras em `.markdownlint-cli2.yaml` ou `.markdownlint.yaml`. Use o input `globs` para restringir ou ampliar os arquivos verificados.
 
 ## 2. Configuração de pacotes
 

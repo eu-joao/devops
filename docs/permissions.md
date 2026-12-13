@@ -12,6 +12,7 @@ O agente recebe acesso ao workspace e à chave do provedor selecionado. Nunca re
 | `agent-review-pr` | `contents: read`, `pull-requests: read` | `pull-requests: write` | comentar review |
 | `agent-triage-issue` | `contents: read`, `issues: read` | `issues: write` | comentar triagem |
 | `agent-update-deps` | `contents: read`, `pull-requests: read` | `contents: write`, `pull-requests: write` | abrir PR |
+| `release-please` | `contents: write`, `issues: write`, `pull-requests: write` | nenhum (usa `GITHUB_TOKEN`) | abrir PR de release e criar tag |
 
 ## Regras
 
